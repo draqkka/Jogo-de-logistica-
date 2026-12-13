@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estoque da Rebeca · Simulador de Estoque</title>
+<meta name="description" content="Simulador de estoque com armazém animado visto de cima: compra, recebimento, armazenagem, separação, carga, entrega e devolução.">
+<meta name="claude:search" content="Simulador de estoque e logística com armazém visto de cima e cenas animadas. 10 dias de jogo com ponto de pedido, curva ABC e XYZ, FIFO e FEFO, transporte, cross-docking, kanban, consignação, previsão de demanda, devolução, kardex e inventário. A mascote Rebeca carrega as caixas: entrada do caminhão, prateleiras e expedição. Tema vinho e rosa.">
+<link rel="icon" href="assets/mascote-normal.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body><div id="app">
+<header><div><h1>Estoque da Rebeca</h1></div><button id="snd" aria-label="som">🔊</button></header>
+<p class="sub">Simulador de estoque e logística para mulheres que empreendem</p>
+<div id="mas"><div id="mw"><div id="msw"><img id="mi" alt="Rebeca" src="assets/mascote-normal.png"><span id="bdg"></span></div><i id="msh"></i></div><div id="bub"></div></div>
+<section id="menu"><h2>Escolha seu negócio</h2><div class="tabs" id="tabs"></div><div id="biz"></div><p class="hint">10 dias para comprar, receber, guardar, separar, carregar e entregar. Valores de exemplo.</p></section>
+<section id="game" hidden>
+<div class="stats"><div>Dia<b id="sd"></b></div><div>Caixa<b id="sc"></b></div><div>Atendimento<b id="sa"></b></div><div>Estoque<b id="sv"></b></div></div>
+<div id="evs"></div>
+<div id="stp"></div>
+<div id="leg" class="sm">📦 saldo · 🔮 previsão/dia · 🎯 ponto de pedido (marca amarela) · 🚚 a caminho · 📍 zona · 💲 preço · 🟥 kanban · 📬 consignado · 🔀 cross-dock<br>👆 Arraste: 📦 da doca → 🔍 conferir · ↩️ recusar · prateleira (guardar) · devolução → ♻️ ou 🗑️ · prateleira → outra zona</div>
+<div id="cyc" hidden></div>
+<div id="rota" hidden></div>
+<div id="conf" hidden></div>
+<div id="ords" hidden></div>
+<canvas id="cv" width="720" height="520"></canvas>
+<button class="btn sm2" id="skip" hidden>⏭ Pular animação</button>
+<div id="items"></div>
+<div id="viz"><div class=sm>🔮 Previsão · toque num item · ▮ real · ▭ previsão · 🔥 promoção · 🛍️ fim de semana</div><canvas id="fcv" width="720" height="170"></canvas><div class=sm>🧮 Matriz ABC × XYZ · 🟥 kanban · 🎯 PP · 🛡️ reserva · 📦 lote grande · 📬 consignar</div><div id="mx"></div><div class=sm>⚖️ FIFO × FEFO · ▶ é o próximo a sair · número = dias de validade</div><div id="pf"></div></div>
+
+<button class="btn big" id="close">Fechar o dia ▶</button>
+<details><summary>📒 Kardex (últimas movimentações)</summary><div id="kx"></div></details>
+</section>
+<section id="inv" hidden></section><section id="end" hidden></section>
+</div>
+<script src="js/game.js"></script></body></html>

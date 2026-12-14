@@ -403,4 +403,6 @@ $('#app').inert=!!document.getElementById('intro');
 new MutationObserver(()=>{const n=$('#neg');if(!n)return;if(n.querySelector('button')){const q=n.querySelector('p');if(q){q.tabIndex=-1;q.focus({preventScroll:true})}}else if($('#play')&&$('#play').style.display!='none'){say(n.textContent);$('#play').focus()}}).observe($('#neg'),{childList:true});
 ap();
 })();
-new MutationObserver(()=>{reb.classList.toggle('hid',!!st.querySelector('.md2,.kbp'))}).observe(s
+new MutationObserver(()=>{reb.classList.toggle('hid',!!st.querySelector('.md2,.kbp'))}).observe(st,{childList:true,subtree:true});
+</script>
+</body></html>

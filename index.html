@@ -13,7 +13,7 @@
 .np{position:absolute;transform:translate(-50%,-100%);cursor:pointer}.np i{display:block;background:url(assets/equipe.webp) no-repeat;filter:drop-shadow(0 3px 3px #0007)}.bub{position:absolute;bottom:102%;left:50%;transform:translateX(-50%);width:150px;background:#fff;color:#1a1218;border-radius:12px;padding:6px 8px;font-size:11px;font-weight:700;line-height:1.25;display:none;box-shadow:0 2px 6px #0007}
 #lb{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;color:#1a1218;font:800 10px/1.1 system-ui;border-radius:8px;padding:2px 6px;white-space:nowrap;display:none;box-shadow:0 2px 5px #0007}#reb.hc #lb{display:block}#reb{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
 #reb.mv #spr{animation:bob .3s infinite alternate}@keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5%) rotate(2deg)}}
-#spr{background:url(assets/rebeca.webp) no-repeat;transform-origin:50% 100%;filter:drop-shadow(0 3px 3px #0007)}
+#spr{background:url(assets/rebeca-posesss.webp) no-repeat;transform-origin:50% 100%;filter:drop-shadow(0 3px 3px #0007)}
 #nav{display:flex;gap:5px;overflow-x:auto;padding:8px 8px 4px}#nav button{flex:none;width:42px;height:42px;border-radius:12px;border:2px solid #4a3a44;background:#2c2028;display:grid;place-items:center;padding:0}
 #nav button.on{border-color:#ff2d9b;background:#5a1a40}#nav button.ok{border-color:#3ddc84}#nav button:disabled{opacity:.35}
 #panel{margin:4px 8px 12px;background:#fff;color:#1a1218;border-radius:18px;padding:14px;flex:1;min-height:150px}
@@ -235,7 +235,7 @@ $('#sh').onclick=()=>{const t=`Fiz ${sc} de 1000 pontos (nível ${nv}) na Liga d
 {let v=0;const iv=setInterval(()=>{v=Math.min(sc,v+Math.ceil(sc/40));$('#cn').textContent=v;if(v>=sc)clearInterval(iv)},35)}
 $('#rs').onclick=()=>{S={i:0,d:[],rs:0,st:0,er:0,t:0,mc:0,mw:0,c:[],x:{},b:S.b,lv:S.lv};save();lock=0;room(0)}}
 $('#play').onclick=()=>{($('#intro').remove(),$('#app').inert=false);room(S.d.length>=9?0:Math.min(S.i,8))};
-const is=$('#isp'),d=document.createElement('div');is.setAttribute('role','img');is.setAttribute('aria-label','Rebeca, a personagem do jogo');d.style.cssText='margin:auto;background:url(assets/rebeca.webp) no-repeat';is.appendChild(d);spr(d,'idle',190);
+const is=$('#isp'),d=document.createElement('div');is.setAttribute('role','img');is.setAttribute('aria-label','Rebeca, a personagem do jogo');d.style.cssText='margin:auto;background:url(assets/rebeca-posesss.webp) no-repeat';is.appendChild(d);spr(d,'idle',190);
 hud();
 var hold=0,qT=null,mgOn=0,A=new Audio(),LS=k=>{try{const v=localStorage.getItem(k);return v==null?1:+v}catch(e){return 1}},sfx=LS('ersfx'),msc=LS('ermsc'),sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};A.loop=true;A.volume=.4;
 function mus(n){if(A.dataset.n!=n){A.dataset.n=n;A.src='audio/'+n+'.mp3'}msc?A.play().catch(()=>{}):A.pause()}
@@ -403,4 +403,4 @@ $('#app').inert=!!document.getElementById('intro');
 new MutationObserver(()=>{const n=$('#neg');if(!n)return;if(n.querySelector('button')){const q=n.querySelector('p');if(q){q.tabIndex=-1;q.focus({preventScroll:true})}}else if($('#play')&&$('#play').style.display!='none'){say(n.textContent);$('#play').focus()}}).observe($('#neg'),{childList:true});
 ap();
 })();
-new MutationObserver(()=>{reb.classList.toggle('hid',!!st.querySelector('.md2,.kbp'))}).observe(st,{childList:tru
+new MutationObserver(()=>{reb.classList.toggle('hid',!!st.querySelector('.md2,.kbp'))}).observe(s

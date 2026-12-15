@@ -45,10 +45,10 @@ return[['Giro','CMV anual de '+brl(g*E)+' · estoque médio de '+brl(E)+'. Qual 
 ['Acuracidade','Contados '+n[0]+' itens, com '+e+' divergentes do sistema. Qual a acuracidade do inventário?',100*(n[0]-e)/n[0],0,'%']]});
 
 /* Dia 6 · Separação: matriz ABC/XYZ, item a item */
-MD[5]=i=>mmx(i,80,H=>{const{M,R_,sh,scr,err,good,btn,fin,rm}=H,bz=BZ[bi()],N=[bz[1],bz[2],bz[3],bz[4],'embalagens','etiquetas'],V=[9000,7000,2000,1000,700,300],AB='AABBCC',cv=sh([[12,'X'],[18,'X'],[35,'Y'],[45,'Y'],[65,'Z'],[80,'Z']]),mu=V.map(()=>[100,200][R_(2)]);let k=0;
+MD[5]=i=>mmx(i,80,H=>{const{M,R_,sh,scr,err,good,btn,fin,rm}=H,bz=BZ[bi()],N=[bz[1],bz[2],bz[3],bz[4],'embalagens','etiquetas'],V=[9000,7000,2000,1000,700,300],AB='AABBCC',IM=[{arroz:'i_arroz',leite:'i_leite'}[bz[1]]||'u_caixa',{arroz:'i_arroz',leite:'i_leite'}[bz[2]]||'u_caixa',{arroz:'i_arroz',leite:'i_leite'}[bz[3]]||'u_caixa',{arroz:'i_arroz',leite:'i_leite'}[bz[4]]||'u_caixa','u_caixa','u_etiqueta'],cv=sh([[12,'X'],[18,'X'],[35,'Y'],[45,'Y'],[65,'Z'],[80,'Z']]),mu=V.map(()=>[100,200][R_(2)]);let k=0;
 const nx=()=>{if(k==6)return fin();rm(6-k);const c=cv[k],m=mu[k],sd=Math.round(m*c[0]/100);
-scr('ABC/XYZ '+(k+1)+'/6 · '+N[k],'<div style="font-size:11px">Vendas do mês: R$ 20.000 · ranking (R$): '+V.map(f1).join(' · ')+'</div><div class="pbig" style="font-size:15px">Item '+(k+1)+' do ranking · valor R$ '+f1(V[k])+'<br>demanda média '+m+' · desvio padrão '+sd+'</div><div class="pg cl"></div>');
-['AX','AY','AZ','BX','BY','BZ','CX','CY','CZ'].forEach(code=>M.querySelector('.cl').appendChild(btn(code,()=>{if(code==AB[k]+c[1]){good(100);k++;nx()}else err('Classificação incorreta.')})))};nx()});
+scr('ABC/XYZ '+(k+1)+'/6 · '+N[k],'<img alt="" src="assets/'+IM[k]+'.webp" style="height:56px;margin:0 auto" onerror="this.remove()"><div style="font-size:11px">Vendas do mês: R$ 20.000 · ranking (R$): '+V.map(f1).join(' · ')+'</div><div class="pbig" style="font-size:15px">Item '+(k+1)+' do ranking · valor R$ '+f1(V[k])+'<br>demanda média '+m+' · desvio padrão '+sd+'</div><div class="pg cz"></div>');
+['AX','AY','AZ','BX','BY','BZ','CX','CY','CZ'].forEach(code=>M.querySelector('.cz').appendChild(btn(code,()=>{if(code==AB[k]+c[1]){good(100);k++;nx()}else err('Classificação incorreta.')})))};nx()});
 
 /* Dia 7 · Expedição: peso cubado, frete e frota */
 MD[6]=i=>mdr(i,80,H=>{const d=pk(H,[[120,100,80],[100,80,60],[150,100,70],[120,80,50]]),cub=d[0]*d[1]*d[2]/1e6*300,r=pk(H,[100,200,350]),t=pk(H,[2,2.5,3]),P=pk(H,[18000,24000,30000]),V=pk(H,[60,75,90]),W=pk(H,[8000,10000]),VO=pk(H,[30,25]);

@@ -113,3 +113,7 @@ body.hc .acs,body.hc .acs li,body.hc #intro .ex{background:#000!important;color:
 .dc{position:absolute;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 3px #0007)}#stage.mgm>.dc{display:none}
 
 #mci{margin:4px auto 0;flex:none;filter:drop-shadow(0 4px 8px #0008)}
+
+.arm .rc2{left:2%;top:30%;width:31%;height:45%}
+.arm .bx2{font-size:9px!important}
+.arm .bx2 b{max-width:54px;margin-top:1px}
